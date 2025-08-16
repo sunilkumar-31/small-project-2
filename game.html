@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rock Paper Scissors – 3D + Animations</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-container">
+    <h1><u>Rock Paper Scissors</u></h1><br><br>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+      <button id="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
+
+    <div class="mode-selector">
+      <label for="mode">Select Mode:</label>
+      <select id="mode" onchange="changeMode()">
+        <option value="player">Player vs Player</option>
+        <option value="computer">Player vs Computer</option>
+      </select>
+    </div>
+
+    <h2 id="turn">Player 1's Turn</h2>
+
+    <div class="buttons">
+      <div class="card" onclick="makeMove('rock', this)">
+        <div class="card-inner">
+          <div class="card-front">✊<br />Rock</div>
+          <div class="card-back">✊</div>
+        </div>
+      </div>
+
+      <div class="card" onclick="makeMove('paper', this)">
+        <div class="card-inner">
+          <div class="card-front">✋<br />Paper</div>
+          <div class="card-back">✋</div>
+        </div>
+      </div>
+
+      <div class="card" onclick="makeMove('scissors', this)">
+        <div class="card-inner">
+          <div class="card-front">✌️<br />Scissors</div>
+          <div class="card-back">✌️</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results">
+      <p id="p1-choice">Player 1 chose: ❓</p>
+      <p id="p2-choice">Player 2 chose: ❓</p>
+      <h2 id="result">Result: ❓</h2>
+    </div>
+
+    <div id="action-buttons" style="display: none; margin-top: 20px;">
+      <button id="rematch-btn" onclick="nextRound()">🔁 Rematch / Next Round</button>
+      <button id="exit-btn" onclick="exitToMenu()">❌ Exit</button>
+    </div>
+
+    <div class="scores">
+      <p>Player 1 Score: <span id="p1-score">0</span></p>
+      <p>Player 2 Score: <span id="p2-score">0</span></p>
+      <p>Player 1 High Score: <span id="p1-high">0</span></p>
+      <p>Player 2 High Score: <span id="p2-high">0</span></p>
+    </div>
+
+    <button onclick="resetGame()">🔄 Reset Game</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
